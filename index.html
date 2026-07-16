@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swasthaveda | Prescription Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><img src="public/swasthaveda_logo.png" alt="Swasthaveda" /><span>Swasthaveda</span></div>
+    <button class="new-chat" id="newChat"><span>＋</span> New prescription</button>
+    <p class="side-label">RECENT PRESCRIPTIONS</p>
+    <div id="chatList" class="chat-list"></div>
+    <div class="privacy">● Stored only on this device</div>
+  </aside>
+
+  <main>
+    <header><div><p class="eyebrow">PRESCRIPTION STUDIO</p><h1>Good afternoon, Doctor.</h1></div><div class="doctor"><div>DM</div><span>Dr. Dipti D. Mody<br><small>Ayurveda Consultant</small></span></div></header>
+    <section class="workbench">
+      <div class="composer panel">
+        <div class="panel-head"><div><h2>Draft with your assistant</h2><p>Describe the case naturally. Details are sorted into the prescription.</p></div><span class="status">● Ready</span></div>
+        <div id="messages" class="messages"></div>
+        <div class="suggestions"><button data-prompt="Patient Sanjana Singh, 28, PCOD. Add Shadharan choorna 1 tsp twice before meals with warm water, and advise avoiding processed food.">PCOD follow-up</button><button data-prompt="Patient with acidity and bloating, age 42. Add medicines, diet advice and follow-up.">Digestive complaint</button></div>
+        <div class="input-row"><textarea id="prompt" rows="2" placeholder="For example: Sanjana, 28, PCOD. Add Shadharan choorna, 1 tsp twice before meals..."></textarea><button class="voice" id="voice" title="Speak prescription details">⌁</button><button class="send" id="send">Send <span>↑</span></button></div>
+        <p class="hint">Voice works in supported browsers. Please review every clinical detail before issuing.</p>
+      </div>
+
+      <div class="preview-wrap">
+        <div class="preview-actions"><span id="draftLabel">DRAFT PREVIEW</span><div><button class="text-button" id="edit">Edit details</button><button class="download" id="download">View / Save PDF ↓</button></div></div>
+        <article class="prescription" id="prescription"></article>
+      </div>
+    </section>
+  </main>
+  <dialog id="editor"><form method="dialog"><div class="dialog-head"><div><p class="eyebrow">REVIEW DETAILS</p><h2>Prescription fields</h2></div><button value="cancel" class="close">×</button></div><div id="fields" class="fields"></div><div class="dialog-actions"><button value="cancel" class="text-button">Cancel</button><button id="saveEdit" value="default" class="download">Save changes</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
